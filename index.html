@@ -14,7 +14,7 @@
     <meta property="og:title" content="Simone Pasqualini — .NET / Blazor Developer" />
     <meta property="og:description" content="Portfolio personale: progetti, competenze e contatti." />
 
-    <!-- Evita il "flash" degli elementi nascosti se il JS è attivo -->
+    <!-- Evita il "flash" degli elementi animati se il JS è attivo -->
     <script>document.documentElement.className = 'js';</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,10 +25,22 @@
 </head>
 
 <body>
+    <!-- Sfondo aurora animato (canvas) -->
+    <canvas id="aurora" aria-hidden="true"></canvas>
+    <!-- Alone luminoso che segue il mouse -->
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <!-- Grana / texture -->
+    <div class="grain" aria-hidden="true"></div>
+    <!-- Barra di avanzamento scroll -->
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <!-- Cursore personalizzato -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+
     <!-- ============================ NAVBAR ============================ -->
     <header class="navbar">
         <div class="container navbar__inner">
-            <a href="#top" class="brand">
+            <a href="#top" class="brand" data-cursor>
                 <span class="brand__mark">SP</span>
                 <span>Simone Pasqualini</span>
             </a>
@@ -38,10 +50,10 @@
             </button>
 
             <ul class="nav-links" id="navLinks">
-                <li><a href="#about">Chi sono</a></li>
-                <li><a href="#skills">Competenze</a></li>
-                <li><a href="#projects">Progetti</a></li>
-                <li><a href="#contact">Contatti</a></li>
+                <li><a href="#about" data-cursor>Chi sono</a></li>
+                <li><a href="#skills" data-cursor>Competenze</a></li>
+                <li><a href="#projects" data-cursor>Progetti</a></li>
+                <li><a href="#contact" data-cursor>Contatti</a></li>
             </ul>
         </div>
     </header>
@@ -51,40 +63,51 @@
         <div class="container hero__grid">
             <div>
                 <span class="hero__badge"><span class="dot"></span> Disponibile per nuovi progetti</span>
-                <h1>Ciao, sono <span class="text-gradient">Simone</span>.</h1>
+                <h1 id="heroTitle">Ciao, sono <span class="text-gradient">Simone</span>.</h1>
                 <p class="hero__role">.NET / Blazor Developer</p>
                 <p class="hero__desc">
                     Costruisco applicazioni web moderne e performanti con C#, .NET e Blazor.
                     Mi piacciono il codice pulito, le interfacce curate e i dettagli che fanno la differenza.
                 </p>
                 <div class="hero__actions">
-                    <a href="#projects" class="btn btn--primary">
+                    <a href="#projects" class="btn btn--primary" data-magnetic data-cursor>
                         Vedi i progetti
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                     </a>
-                    <a href="#contact" class="btn btn--ghost">Contattami</a>
+                    <a href="#contact" class="btn btn--ghost" data-magnetic data-cursor>Contattami</a>
                 </div>
             </div>
 
-            <div class="hero__avatar">
+            <div class="hero__avatar" data-parallax="0.12">
                 <div class="ring"></div>
                 <div class="mono"><span class="text-gradient">SP</span></div>
             </div>
         </div>
+        <a href="#about" class="scroll-hint" aria-label="Scorri verso il basso">
+            <span class="mouse"><span></span></span>
+        </a>
     </section>
+
+    <!-- ===================== MARQUEE COMPETENZE ===================== -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+            <span>C#</span><span>•</span><span>.NET</span><span>•</span><span>Blazor</span><span>•</span><span>ASP.NET Core</span><span>•</span><span>Entity Framework</span><span>•</span><span>SQL Server</span><span>•</span><span>JavaScript</span><span>•</span><span>Azure</span><span>•</span><span>Docker</span><span>•</span><span>Git</span><span>•</span><span>REST API</span><span>•</span><span>Radzen</span><span>•</span>
+            <span>C#</span><span>•</span><span>.NET</span><span>•</span><span>Blazor</span><span>•</span><span>ASP.NET Core</span><span>•</span><span>Entity Framework</span><span>•</span><span>SQL Server</span><span>•</span><span>JavaScript</span><span>•</span><span>Azure</span><span>•</span><span>Docker</span><span>•</span><span>Git</span><span>•</span><span>REST API</span><span>•</span><span>Radzen</span><span>•</span>
+        </div>
+    </div>
 
     <!-- ============================ CHI SONO ============================ -->
     <section id="about">
-        <div class="container reveal">
-            <span class="section-eyebrow">Chi sono</span>
-            <h2 class="section-title">Un po' di me</h2>
-            <p class="section-lead">
+        <div class="container">
+            <span class="section-eyebrow" data-reveal>Chi sono</span>
+            <h2 class="section-title" data-reveal>Un po' di me</h2>
+            <p class="section-lead" data-reveal>
                 Sono uno sviluppatore appassionato di tecnologie .NET, con un focus particolare su Blazor
                 e lo sviluppo web. Mi occupo di progettare e realizzare applicazioni dall'architettura
                 pulita, partendo dal modello dati fino all'interfaccia utente, con attenzione a leggibilità,
                 manutenibilità e performance.
             </p>
-            <p class="section-lead" style="margin-top:1rem;">
+            <p class="section-lead" data-reveal style="margin-top:1rem;">
                 Quando non scrivo codice, mi tengo aggiornato sulle novità dell'ecosistema .NET e
                 sperimento nuove idee in progetti personali come questo.
             </p>
@@ -93,13 +116,13 @@
 
     <!-- =========================== COMPETENZE =========================== -->
     <section id="skills">
-        <div class="container reveal">
-            <span class="section-eyebrow">Competenze</span>
-            <h2 class="section-title">Tecnologie e strumenti</h2>
-            <p class="section-lead">Le tecnologie con cui lavoro ogni giorno.</p>
+        <div class="container">
+            <span class="section-eyebrow" data-reveal>Competenze</span>
+            <h2 class="section-title" data-reveal>Tecnologie e strumenti</h2>
+            <p class="section-lead" data-reveal>Le tecnologie con cui lavoro ogni giorno.</p>
 
             <div class="skills-grid">
-                <div class="skill-card">
+                <div class="skill-card" data-tilt data-reveal>
                     <h3>
                         <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
                         Linguaggi
@@ -113,7 +136,7 @@
                     </div>
                 </div>
 
-                <div class="skill-card">
+                <div class="skill-card" data-tilt data-reveal>
                     <h3>
                         <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
                         Framework
@@ -127,7 +150,7 @@
                     </div>
                 </div>
 
-                <div class="skill-card">
+                <div class="skill-card" data-tilt data-reveal>
                     <h3>
                         <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
                         Strumenti
@@ -141,7 +164,7 @@
                     </div>
                 </div>
 
-                <div class="skill-card">
+                <div class="skill-card" data-tilt data-reveal>
                     <h3>
                         <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></span>
                         Database &amp; Cloud
@@ -159,13 +182,13 @@
 
     <!-- ============================ PROGETTI ============================ -->
     <section id="projects">
-        <div class="container reveal">
-            <span class="section-eyebrow">Progetti</span>
-            <h2 class="section-title">Alcuni dei miei lavori</h2>
-            <p class="section-lead">Una selezione di progetti su cui ho lavorato.</p>
+        <div class="container">
+            <span class="section-eyebrow" data-reveal>Progetti</span>
+            <h2 class="section-title" data-reveal>Alcuni dei miei lavori</h2>
+            <p class="section-lead" data-reveal>Una selezione di progetti su cui ho lavorato.</p>
 
             <div class="projects-grid">
-                <article class="project-card">
+                <article class="project-card" data-tilt data-reveal>
                     <div class="project-card__top">
                         <span class="project-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
                     </div>
@@ -179,11 +202,11 @@
                     </div>
                 </article>
 
-                <article class="project-card">
+                <article class="project-card" data-tilt data-reveal>
                     <div class="project-card__top">
                         <span class="project-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
                         <div class="project-card__links">
-                            <a class="icon-btn" href="https://github.com/" target="_blank" rel="noopener" aria-label="Codice sorgente">
+                            <a class="icon-btn" href="https://github.com/" target="_blank" rel="noopener" aria-label="Codice sorgente" data-cursor>
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.2 3.44 9.6 8.21 11.16.6.11.82-.25.82-.56v-2.07c-3.34.71-4.04-1.58-4.04-1.58-.55-1.36-1.34-1.72-1.34-1.72-1.09-.73.08-.72.08-.72 1.21.08 1.84 1.22 1.84 1.22 1.07 1.8 2.81 1.28 3.5.98.11-.76.42-1.28.76-1.57-2.67-.3-5.47-1.31-5.47-5.83 0-1.29.47-2.34 1.24-3.17-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.21a11.5 11.5 0 0 1 6.01 0c2.29-1.53 3.3-1.21 3.3-1.21.66 1.65.24 2.87.12 3.17.77.83 1.23 1.88 1.23 3.17 0 4.53-2.81 5.53-5.49 5.82.43.37.81 1.1.81 2.22v3.29c0 .31.22.68.83.56A12.01 12.01 0 0 0 24 12.29C24 5.78 18.63.5 12 .5z"/></svg>
                             </a>
                         </div>
@@ -194,10 +217,11 @@
                         <span class="tag">HTML</span>
                         <span class="tag">CSS</span>
                         <span class="tag">JavaScript</span>
+                        <span class="tag">GSAP</span>
                     </div>
                 </article>
 
-                <article class="project-card">
+                <article class="project-card" data-tilt data-reveal>
                     <div class="project-card__top">
                         <span class="project-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></svg></span>
                     </div>
@@ -214,21 +238,21 @@
 
     <!-- ============================ CONTATTI ============================ -->
     <section id="contact" class="contact">
-        <div class="container reveal">
-            <span class="section-eyebrow">Contatti</span>
-            <h2 class="section-title">Parliamone</h2>
-            <p class="section-lead">Hai un progetto in mente o vuoi solo fare due chiacchiere? Scrivimi pure.</p>
+        <div class="container">
+            <span class="section-eyebrow" data-reveal>Contatti</span>
+            <h2 class="section-title" data-reveal>Parliamone</h2>
+            <p class="section-lead" data-reveal>Hai un progetto in mente o vuoi solo fare due chiacchiere? Scrivimi pure.</p>
 
             <div class="contact-links">
-                <a class="contact-card" href="mailto:pasqualinisimone99@gmail.com">
+                <a class="contact-card" href="mailto:pasqualinisimone99@gmail.com" data-reveal data-cursor>
                     <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
                     Email
                 </a>
-                <a class="contact-card" href="https://github.com/" target="_blank" rel="noopener">
+                <a class="contact-card" href="https://github.com/" target="_blank" rel="noopener" data-reveal data-cursor>
                     <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.2 3.44 9.6 8.21 11.16.6.11.82-.25.82-.56v-2.07c-3.34.71-4.04-1.58-4.04-1.58-.55-1.36-1.34-1.72-1.34-1.72-1.09-.73.08-.72.08-.72 1.21.08 1.84 1.22 1.84 1.22 1.07 1.8 2.81 1.28 3.5.98.11-.76.42-1.28.76-1.57-2.67-.3-5.47-1.31-5.47-5.83 0-1.29.47-2.34 1.24-3.17-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.21a11.5 11.5 0 0 1 6.01 0c2.29-1.53 3.3-1.21 3.3-1.21.66 1.65.24 2.87.12 3.17.77.83 1.23 1.88 1.23 3.17 0 4.53-2.81 5.53-5.49 5.82.43.37.81 1.1.81 2.22v3.29c0 .31.22.68.83.56A12.01 12.01 0 0 0 24 12.29C24 5.78 18.63.5 12 .5z"/></svg></span>
                     GitHub
                 </a>
-                <a class="contact-card" href="https://www.linkedin.com/" target="_blank" rel="noopener">
+                <a class="contact-card" href="https://www.linkedin.com/" target="_blank" rel="noopener" data-reveal data-cursor>
                     <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span>
                     LinkedIn
                 </a>
@@ -244,6 +268,10 @@
         </div>
     </footer>
 
+    <!-- Librerie (CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
     <script src="js/main.js"></script>
 </body>
 
