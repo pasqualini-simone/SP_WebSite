@@ -129,42 +129,6 @@ img { max-width: 100%; display: block; }
     pointer-events: none;
 }
 
-/* Cursore personalizzato (solo puntatore fine) */
-.cursor-dot, .cursor-ring {
-    position: fixed;
-    top: 0;
-    left: 0;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 10001;
-    display: none;
-}
-
-.cursor-dot {
-    width: 7px;
-    height: 7px;
-    background: var(--accent-2);
-}
-
-.cursor-ring {
-    width: 36px;
-    height: 36px;
-    border: 1.5px solid rgba(255, 255, 255, 0.4);
-    transition: width 0.25s var(--ease), height 0.25s var(--ease), background 0.25s, border-color 0.25s;
-}
-
-.cursor-ring.is-hover {
-    width: 56px;
-    height: 56px;
-    background: rgba(129, 140, 248, 0.14);
-    border-color: rgba(129, 140, 248, 0.5);
-}
-
-@media (pointer: fine) {
-    .cursor-dot, .cursor-ring { display: block; }
-    .using-cursor, .using-cursor a, .using-cursor button { cursor: none; }
-}
-
 /* ---------------- Navbar ---------------- */
 .navbar {
     position: fixed;

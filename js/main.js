@@ -185,7 +185,7 @@ function initPremium() {
 
     // Interazioni col puntatore (solo mouse/trackpad)
     if (finePointer) {
-        initCursor();
+        initGlow();
         initTilt();
         initMagnetic();
     }
@@ -222,33 +222,18 @@ function splitWords(el) {
     return el.querySelectorAll('.word');
 }
 
-// Cursore personalizzato + alone luminoso
-function initCursor() {
-    const dot = $('.cursor-dot');
-    const ring = $('.cursor-ring');
+// Alone luminoso che segue il mouse
+function initGlow() {
     const glow = $('.cursor-glow');
-    document.body.classList.add('using-cursor');
-
-    gsap.set([dot, ring], { xPercent: -50, yPercent: -50 });
-    const dx = gsap.quickTo(dot, 'x', { duration: 0.1, ease: 'power3' });
-    const dy = gsap.quickTo(dot, 'y', { duration: 0.1, ease: 'power3' });
-    const rx = gsap.quickTo(ring, 'x', { duration: 0.35, ease: 'power3' });
-    const ry = gsap.quickTo(ring, 'y', { duration: 0.35, ease: 'power3' });
+    if (!glow) return;
     const gx = gsap.quickTo(glow, 'x', { duration: 0.5, ease: 'power3' });
     const gy = gsap.quickTo(glow, 'y', { duration: 0.5, ease: 'power3' });
 
     let shown = false;
     window.addEventListener('pointermove', (e) => {
         if (!shown) { glow.style.opacity = '1'; shown = true; }
-        dx(e.clientX); dy(e.clientY);
-        rx(e.clientX); ry(e.clientY);
         gx(e.clientX); gy(e.clientY);
     }, { passive: true });
-
-    $$('a, button, [data-cursor], [data-tilt]').forEach((el) => {
-        el.addEventListener('pointerenter', () => ring.classList.add('is-hover'));
-        el.addEventListener('pointerleave', () => ring.classList.remove('is-hover'));
-    });
 }
 
 // Inclinazione 3D + spotlight delle card
