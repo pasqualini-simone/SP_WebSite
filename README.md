@@ -1,38 +1,93 @@
-# SP_WebSite — Portfolio di Simone Pasqualini
+<div align="center">
 
-Sito web personale (vetrina single-page) realizzato con **solo HTML, CSS e JavaScript**.
-Nessun framework, nessuna build: file statici pronti per **GitHub Pages**.
+# 🌌 Simone Pasqualini — Portfolio
 
-## Struttura
+### Sito web personale di un **.NET / Blazor Developer**
+
+Una vetrina single-page dal look *Aurora premium*: sfondo animato, cursore personalizzato,
+animazioni allo scroll e micro-interazioni curate. **Niente framework, niente build** — solo
+HTML, CSS e JavaScript.
+
+[![Live](https://img.shields.io/badge/🔗_Live-pasqualini--simone.github.io-818cf8?style=for-the-badge)](https://pasqualini-simone.github.io/SP_WebSite/)
+[![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub_Pages-22d3ee?style=for-the-badge&logo=github)](https://pages.github.com/)
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![GSAP](https://img.shields.io/badge/GSAP-88CE02?logo=greensock&logoColor=black)
+![Lenis](https://img.shields.io/badge/Lenis-smooth_scroll-111827)
+
+**[➡️ Apri il sito](https://pasqualini-simone.github.io/SP_WebSite/)**
+
+</div>
+
+---
+
+## ✨ Caratteristiche
+
+- 🌠 **Sfondo aurora animato** in `<canvas>` che reagisce al movimento del mouse
+- 🎯 **Cursore personalizzato** con alone luminoso che segue il puntatore
+- 🃏 **Card con tilt 3D + spotlight** che segue il mouse
+- 🧲 **Bottoni magnetici** con rimbalzo elastico
+- 🎬 **Hero coreografata**: il titolo entra parola per parola
+- 🪄 **Animazioni allo scroll** a cascata + parallax + barra di avanzamento
+- 🌀 **Smooth scroll** elegante e **marquee** infinito delle tecnologie
+- 📱 **Responsive** e alleggerito su mobile
+- ♿ Rispetta **`prefers-reduced-motion`** (animazioni disattivate per chi lo preferisce)
+- 🛟 **Fallback** automatico se le librerie CDN non sono raggiungibili
+
+## 🛠️ Tecnologie
+
+| Ambito | Strumenti |
+|---|---|
+| Base | HTML5, CSS3, JavaScript (vanilla) |
+| Animazioni | [GSAP](https://gsap.com/) + ScrollTrigger |
+| Smooth scroll | [Lenis](https://github.com/darkroomengineering/lenis) |
+| Hosting | GitHub Pages |
+
+> GSAP e Lenis sono caricati via CDN: nessuna installazione, nessun passo di build.
+
+## 📁 Struttura
 
 ```
-index.html        La pagina (tutte le sezioni)
-css/styles.css    Stile (tema dark elegante, responsive)
-js/main.js        Menu mobile, animazioni allo scroll, anno footer
+SP_WebSite/
+├─ index.html        La pagina (navbar, hero, chi sono, competenze, progetti, contatti, footer)
+├─ css/styles.css    Tema "Aurora premium", responsive e animazioni
+└─ js/main.js        Aurora, cursore, tilt, magnetici, reveal, smooth scroll
 ```
 
-## Anteprima in locale
+## 🚀 Avvio in locale
 
-Apri la cartella in **Visual Studio Code** e:
+Apri la cartella in **Visual Studio Code**, poi:
 
-- **Più semplice**: doppio click su `index.html` (si apre nel browser).
-- **Consigliato (live reload)**: installa l'estensione **Live Server**, poi tasto destro su
-  `index.html` → *Open with Live Server*. A ogni salvataggio la pagina si ricarica da sola.
+- **Veloce** → doppio click su `index.html`
+- **Consigliato** → estensione **Live Server** → tasto destro su `index.html` → *Open with Live Server*
+  (ricarica automatica a ogni salvataggio)
 
-## Personalizzazione
+## 🎨 Personalizzazione
 
-- **Testi, competenze, progetti**: tutto in [`index.html`](index.html) (sezioni `#about`, `#skills`, `#projects`).
-- **Contatti**: nella sezione `#contact` di `index.html` sostituisci i link di GitHub e LinkedIn con i tuoi profili.
-- **Colori / stile**: variabili CSS in cima a [`css/styles.css`](css/styles.css) (`--accent`, `--accent-2`, `--bg`, ...).
+| Cosa | Dove |
+|---|---|
+| Testi, competenze, progetti | `index.html` (sezioni `#about`, `#skills`, `#projects`) |
+| Link Email / GitHub / LinkedIn | sezione `#contact` di `index.html` |
+| Colori e accenti | variabili CSS in cima a `css/styles.css` (`--accent`, `--accent-2`, `--bg`, …) |
+| Intensità animazioni | parametri in `js/main.js` (durate, `lerp` di Lenis, forza del tilt) |
 
-## Pubblicazione su GitHub Pages
+## 🌍 Pubblicazione
 
-1. Crea un repository su GitHub e fai il push di questi file (l'`index.html` deve stare nella radice).
-2. Su GitHub: **Settings → Pages → Build and deployment → Source = Deploy from a branch**.
-3. Scegli branch **`main`** e cartella **`/ (root)`**, poi **Save**.
+Il sito è pubblicato con **GitHub Pages** (*Settings → Pages → Deploy from a branch → `main` / `root`*).
+Ad ogni `git push` su `main` il sito si aggiorna **automaticamente**:
 
-Dopo qualche minuto il sito sarà online su `https://<tuo-utente>.github.io/<nome-repo>/`.
+```bash
+git add -A
+git commit -m "update: ..."
+git push
+```
 
-> I percorsi nel sito sono **relativi** (`css/styles.css`, `js/main.js`), quindi funziona
-> sia nella sottocartella del repo sia, se chiami il repo `<tuo-utente>.github.io`, dalla radice.
-> A ogni `git push` su `main` GitHub Pages aggiorna il sito da solo.
+---
+
+<div align="center">
+
+Realizzato con ❤️ da **Simone Pasqualini**
+
+</div>
